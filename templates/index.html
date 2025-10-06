@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Screener</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h1>AI-Based Resume Screener</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label>Enter Keywords (comma separated)</label>
+            <input type="text" name="keywords" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Upload Resumes (txt/pdf)</label>
+            <input type="file" name="resumes" multiple class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Rank Resumes</button>
+    </form>
+
+    {% if ranked_resumes %}
+    <h2 class="mt-5">Ranked Resumes:</h2>
+    <ul class="list-group mt-3">
+        {% for file, score in ranked_resumes %}
+        <li class="list-group-item">{{file}} - Score: {{score | round(2)}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+</body>
+</html>
